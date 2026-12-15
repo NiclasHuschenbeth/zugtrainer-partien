@@ -1,0 +1,39 @@
+name: Partien aktualisieren
+
+on:
+  schedule:
+    - cron: '0 6 8 * *'   # am 8. jedes Monats; Lichess veröffentlicht den Vormonat in der ersten Woche
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install chess zstandard
+      - name: Übertragungen ab 2026 laden
+        run: |
+          mkdir -p src
+          curl -sf https://database.lichess.org/broadcast/list.txt | grep -E '_20(2[6-9]|[3-9][0-9])-' | sort > src/list.txt
+          cat src/list.txt
+          (cd src && xargs -n1 curl -sfLO < list.txt)
+      - name: Index bauen
+        run: |
+          python -X utf8 build_games_index.py out src/*.pgn.zst
+          cp _headers README.md out/
+      - name: Im Zweig dist veröffentlichen
+        run: |
+          cd out
+          git init -q -b dist
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Partien-Index $(date +%Y-%m-%d)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" dist
