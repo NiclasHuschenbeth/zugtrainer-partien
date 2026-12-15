@@ -8,4 +8,5 @@ Turnierpartien von Spitzenspielern (Elo-Schnitt ab 2200) ab 2026, aufbereitet al
 
 - `build_games_index.py` baut den Index (Auswahl und Dateiformat stehen oben im Skript).
 - `.github/workflows/update.yml` lädt jeden Monat die neuen Übertragungen und veröffentlicht den Index im Zweig `dist`
-  (wird bei jedem Lauf neu geschrieben, damit das Projekt klein bleibt). Cloudflare Pages zeigt den Zweig `dist` an.
+  (wird bei jedem Lauf neu geschrieben, damit das Projekt klein bleibt). GitHub Pages zeigt den Zweig `dist` an:
+  https://niclashuschenbeth.github.io/zugtrainer-partien/

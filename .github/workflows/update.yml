@@ -28,6 +28,7 @@ jobs:
         run: |
           python -X utf8 build_games_index.py out src/*.pgn.zst
           cp _headers README.md out/
+          touch out/.nojekyll   # GitHub Pages: Dateien unverändert ausliefern
       - name: Im Zweig dist veröffentlichen
         run: |
           cd out

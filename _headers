@@ -1,4 +1,4 @@
-# Der Trainer (trainer.modernchess.de) lädt die Dateien von einer anderen Adresse und braucht deshalb diese Freigaben.
+# Freigaben für den Trainer (nur bei Cloudflare Pages wirksam; GitHub Pages erlaubt das von sich aus).
 /*
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
